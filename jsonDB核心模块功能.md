@@ -82,3 +82,20 @@ var result =DB.query('select sex from user where (username="李红")');
 var result =DB.query('select * from user where (birthday.year<2000) order by birthday.year asc');  
 //结果：[{"username":"李红","sex":"女","birthday":{"year":1986,"month":9,"day":22}},{"username":"李想","sex":"男","birthday":{"year":1990,"month":2,"day":15}}]  
 ```
+```javascript
+//查询年龄最小的两个人  
+var result =DB.query('select * from user order by birthday.year desc limit 2');  
+//查询结果：[{"username":"张三","sex":"男","birthday":{"year":2000,"month":6,"day":18}},{"username":"李想","sex":"男","birthday":{"year":1990,"month":2,"day":15}}]  
+  
+//修改李红的出生日期  
+var result =DB.query('update user set birthday.year=1991 where (username="李红") limit 1');  
+//影响条数为一条，可以通过DB.findAll('user')获取全部数据查看是否被修改成功  
+  
+//删除姓名为李想的数据  
+var result =DB.query('delete from user where (username="李想") limit 1');  
+//影响条数为一条，可以通过DB.findAll('user')获取全部数据查看是否被删除成功  
+  
+//数据库中所有数据  
+//[{"username":"张三","sex":"男","birthday":{"year":2000,"month":6,"day":18}},{"username":"李红","sex":"女","birthday":{"year":1991,"month":9,"day":22}}]  
+      
+```
