@@ -81,8 +81,7 @@ var result =DB.query('select sex from user where (username="李红")');
 //查询2000年之前出生的且按出生年先后排序  
 var result =DB.query('select * from user where (birthday.year<2000) order by birthday.year asc');  
 //结果：[{"username":"李红","sex":"女","birthday":{"year":1986,"month":9,"day":22}},{"username":"李想","sex":"男","birthday":{"year":1990,"month":2,"day":15}}]  
-```
-```javascript
+
 //查询年龄最小的两个人  
 var result =DB.query('select * from user order by birthday.year desc limit 2');  
 //查询结果：[{"username":"张三","sex":"男","birthday":{"year":2000,"month":6,"day":18}},{"username":"李想","sex":"男","birthday":{"year":1990,"month":2,"day":15}}]  
